@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seniors Single – Care, Welfare & Community for Single Seniors</title>
+    <meta
+      name="description"
+      content="Seniors Single is an Indian NGO supporting single senior citizens with community programs, Will writing & RTI guides, and medical guidance."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Seniors Single" />
+    <meta
+      property="og:title"
+      content="Seniors Single – Care, Welfare & Community for Single Seniors"
+    />
+    <meta
+      property="og:description"
+      content="A warm welfare community for single senior citizens in India. Join gatherings, get legal and medical guidance, or support our work."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Seniors Single – Care, Welfare & Community for Single Seniors"
+    />
+    <meta
+      name="twitter:description"
+      content="Care, Welfare, Empowerment, and Entertainment for single senior citizens across India."
+    />
+    <meta name="theme-color" content="#144D2B" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/seniors-single-emblem-removebg-preview_2be849d3.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/aistudio/seniors-single-emblem-removebg-preview_2be849d3.png"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/aistudio/seniors-single-emblem-removebg-preview_2be849d3.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&family=Nunito:wght@700;800;900&family=Poppins:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      #ss-initial-backdrop {
+        display: none;
+      }
+      html.ss-splash-pending,
+      html.ss-splash-pending body {
+        overflow: hidden;
+        background-color: #fff8ee;
+      }
+      html.ss-splash-pending #ss-initial-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        background: radial-gradient(circle at 50% 42%, #fffdf9 0%, #fff8ee 44%, #ffe9d2 100%);
+      }
+    </style>
+    <script>
+      try {
+        var forceSplash = window.location.search.indexOf('splash=1') !== -1;
+        if (forceSplash || !sessionStorage.getItem('ss_splash_seen_v3')) {
+          document.documentElement.classList.add('ss-splash-pending');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('ss-splash-pending');
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "name": "Seniors Single",
+        "description": "A registered welfare community supporting single senior citizens in India through companionship, legal awareness, community gatherings, and medical guidance.",
+        "foundingDate": "2022-10",
+        "areaServed": "IN",
+        "telephone": "+91-98100-00000",
+        "email": "care@seniorssingle.org",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "42 Shanti Vihar Community Centre, Sector 14",
+          "addressLocality": "New Delhi",
+          "postalCode": "110092",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="ss-initial-backdrop" aria-hidden="true"></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

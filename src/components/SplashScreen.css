@@ -1,0 +1,369 @@
+.ss-splash-overlay {
+  --splash-logo-delay: 0.4s;
+  --splash-logo-duration: 1.8s;
+  --splash-heart-delay: 2.05s;
+  --splash-heart-duration: 1.2s;
+  --splash-wordmark-delay: 1.6s;
+  --splash-wordmark-duration: 1s;
+  --splash-tagline-delay: 2.2s;
+  --splash-tagline-stagger: 120ms;
+  --splash-tagline-word-duration: 0.45s;
+  --splash-welcome-delay: 2.6s;
+  --splash-welcome-duration: 0.6s;
+  --splash-exit-duration: 600ms;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 96px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #fffdf9 0%, #fff8ee 44%, #ffe9d2 100%);
+  color: #1f2933;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--splash-exit-duration) ease-out,
+    transform var(--splash-exit-duration) ease-out;
+}
+
+.ss-splash-overlay.is-exiting {
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+
+/* Faint, slow-drifting background circles (60s loop) */
+.ss-splash-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(54px);
+  will-change: transform;
+}
+
+.ss-splash-orb--mint-one {
+  width: min(56vw, 460px);
+  height: min(56vw, 460px);
+  top: -10%;
+  left: -8%;
+  background-color: #e4f5ea;
+  opacity: 0.72;
+  animation: ssOrbDriftOne 60s ease-in-out infinite alternate;
+}
+
+.ss-splash-orb--sunshine {
+  width: min(52vw, 420px);
+  height: min(52vw, 420px);
+  bottom: -12%;
+  right: -6%;
+  background-color: #fff0c2;
+  opacity: 0.75;
+  animation: ssOrbDriftTwo 60s ease-in-out infinite alternate;
+}
+
+.ss-splash-orb--mint-two {
+  width: min(38vw, 320px);
+  height: min(38vw, 320px);
+  bottom: 14%;
+  left: 6%;
+  background-color: #e4f5ea;
+  opacity: 0.52;
+  animation: ssOrbDriftThree 60s ease-in-out infinite alternate;
+}
+
+@keyframes ssOrbDriftOne {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(48px, 34px) scale(1.06);
+  }
+}
+
+@keyframes ssOrbDriftTwo {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-44px, -32px) scale(1.05);
+  }
+}
+
+@keyframes ssOrbDriftThree {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(36px, -24px) scale(1.04);
+  }
+}
+
+/* Center stack */
+.ss-splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 780px;
+  width: 100%;
+}
+
+/* Emblem container */
+.ss-splash-logo-wrap {
+  position: relative;
+  width: min(60vw, 220px);
+  margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+  .ss-splash-logo-wrap {
+    width: 280px;
+    margin-bottom: 24px;
+  }
+}
+
+.ss-splash-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to right, black 40%, transparent 60%);
+  mask-image: linear-gradient(to right, black 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  opacity: 0;
+  animation: ssSweepReveal var(--splash-logo-duration) ease-in-out var(--splash-logo-delay) both;
+}
+
+/* Subtle single warm glow pulse centered on the middle figure's white heart */
+.ss-splash-heart-glow {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: 20%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%);
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  animation: ssHeartPulse var(--splash-heart-duration) ease-in-out var(--splash-heart-delay) 1 both;
+}
+
+@keyframes ssSweepReveal {
+  0% {
+    opacity: 0;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+
+@keyframes ssHeartPulse {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  45% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Wordmark */
+.ss-splash-wordmark {
+  font-family: "Poppins", "Nunito", "Atkinson Hyperlegible", sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 7vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+  -webkit-mask-image: linear-gradient(to right, black 40%, transparent 60%);
+  mask-image: linear-gradient(to right, black 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  opacity: 0;
+  animation: ssSweepReveal var(--splash-wordmark-duration) ease-in-out var(--splash-wordmark-delay) both;
+}
+
+.ss-splash-wordmark-seniors {
+  color: #0f4d33;
+}
+
+.ss-splash-wordmark-single {
+  color: #d96a00;
+}
+
+/* Tagline (word-by-word stagger) */
+.ss-splash-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35em 0.5em;
+  margin: 0 0 16px;
+  color: #2f4a3c;
+  font-family: "Atkinson Hyperlegible", "Noto Sans", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+@media (min-width: 768px) {
+  .ss-splash-tagline {
+    font-size: 22px;
+  }
+}
+
+.ss-splash-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: ssWordDrift var(--splash-tagline-word-duration) ease-out both;
+  animation-delay: calc(var(--splash-tagline-delay) + (var(--word-index, 0) * var(--splash-tagline-stagger)));
+}
+
+@keyframes ssWordDrift {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Warm welcome line */
+.ss-splash-welcome {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible", "Noto Sans", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(20px, 2.6vw, 24px);
+  line-height: 1.5;
+  color: #5a4a3a;
+  opacity: 0;
+  animation: ssWelcomeFade var(--splash-welcome-duration) ease-out var(--splash-welcome-delay) both;
+}
+
+@keyframes ssWelcomeFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Skip button in bottom-right corner */
+.ss-splash-skip {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  min-width: 112px;
+  padding: 12px 26px;
+  border-radius: 14px;
+  border: 2px solid #0f4d33;
+  background-color: #0f4d33;
+  color: #ffffff;
+  font-family: "Atkinson Hyperlegible", "Noto Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 77, 51, 0.22);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+@media (min-width: 640px) {
+  .ss-splash-skip {
+    right: 32px;
+    bottom: 32px;
+  }
+}
+
+.ss-splash-skip:hover {
+  background-color: #155e3b;
+  border-color: #155e3b;
+}
+
+.ss-splash-skip:focus-visible {
+  outline: 4px solid #0b57d0;
+  outline-offset: 4px;
+}
+
+/* Reduced-motion support: simple 400ms fade only (no sweep, no orbs, no pulse, no drift) */
+@media (prefers-reduced-motion: reduce) {
+  .ss-splash-orb {
+    display: none !important;
+  }
+
+  .ss-splash-heart-glow {
+    display: none !important;
+  }
+
+  .ss-splash-overlay .ss-splash-logo,
+  .ss-splash-overlay .ss-splash-wordmark,
+  .ss-splash-overlay .ss-splash-word,
+  .ss-splash-overlay .ss-splash-welcome {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    transform: none !important;
+    animation-name: ssSimpleFade !important;
+    animation-duration: 400ms !important;
+    animation-timing-function: ease-out !important;
+    animation-delay: 0s !important;
+    animation-fill-mode: both !important;
+  }
+
+  .ss-splash-overlay {
+    transition-property: opacity !important;
+    transition-duration: 400ms !important;
+    transition-timing-function: ease-out !important;
+  }
+
+  .ss-splash-overlay.is-exiting {
+    transform: none !important;
+  }
+}
+
+@keyframes ssSimpleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

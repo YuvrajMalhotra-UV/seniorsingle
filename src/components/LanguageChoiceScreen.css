@@ -1,0 +1,161 @@
+.ss-lang-overlay {
+  --ss-lang-card-delay: 120ms;
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  background-color: #fff8ee;
+  background: radial-gradient(circle at 50% 42%, #fffdf9 0%, #fff8ee 44%, #ffe9d2 100%);
+  animation: ssLangBackdropIn 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+/* When crossfading directly from SplashScreen, keep the shared warm backdrop solid with zero opacity dip */
+.ss-lang-overlay.ss-lang-after-splash {
+  --ss-lang-card-delay: 300ms;
+  animation: none;
+}
+
+@media (min-width: 640px) {
+  .ss-lang-overlay {
+    padding: 32px;
+  }
+}
+
+.ss-lang-overlay.is-closing {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.ss-lang-overlay.is-closing .ss-lang-card {
+  transform: scale(0.99);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ssLangBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Soft drifting ambient orbs matching SplashScreen */
+.ss-lang-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(54px);
+}
+
+.ss-lang-orb--mint {
+  width: min(56vw, 460px);
+  height: min(56vw, 460px);
+  top: -10%;
+  left: -8%;
+  background-color: #e4f5ea;
+  opacity: 0.72;
+}
+
+.ss-lang-orb--sunshine {
+  width: min(52vw, 420px);
+  height: min(52vw, 420px);
+  bottom: -12%;
+  right: -6%;
+  background-color: #fff0c2;
+  opacity: 0.75;
+}
+
+/* Ultra-smooth silky card entrance */
+.ss-lang-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  border-radius: 28px;
+  border: 2px solid var(--border-hairline);
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 22px 54px rgba(15, 77, 51, 0.14);
+  padding: 28px 22px;
+  text-align: center;
+  animation: ssLangCardEnter 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--ss-lang-card-delay) both;
+  will-change: opacity, transform;
+}
+
+@media (min-width: 640px) {
+  .ss-lang-card {
+    padding: 42px 44px;
+  }
+}
+
+@keyframes ssLangCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Gentle overlapping staggers so content materializes seamlessly */
+.ss-lang-stagger-1 {
+  animation: ssLangItemUp 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--ss-lang-card-delay) + 90ms) both;
+}
+
+.ss-lang-stagger-2 {
+  animation: ssLangItemUp 620ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--ss-lang-card-delay) + 170ms) both;
+}
+
+.ss-lang-stagger-3 {
+  animation: ssLangItemUp 640ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--ss-lang-card-delay) + 250ms) both;
+}
+
+.ss-lang-stagger-4 {
+  animation: ssLangItemUp 640ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--ss-lang-card-delay) + 330ms) both;
+}
+
+@keyframes ssLangItemUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-lang-overlay,
+  .ss-lang-overlay.ss-lang-after-splash,
+  .ss-lang-card,
+  .ss-lang-stagger-1,
+  .ss-lang-stagger-2,
+  .ss-lang-stagger-3,
+  .ss-lang-stagger-4 {
+    transform: none !important;
+    animation-name: ssLangBackdropIn !important;
+    animation-duration: 320ms !important;
+    animation-delay: 0ms !important;
+    animation-timing-function: ease-out !important;
+  }
+
+  .ss-lang-overlay {
+    transition: opacity 320ms ease-out !important;
+  }
+
+  .ss-lang-overlay.is-closing {
+    transform: none !important;
+  }
+}

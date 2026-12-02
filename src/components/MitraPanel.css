@@ -1,0 +1,98 @@
+.mitra-panel {
+  background-color: #fff8ee;
+}
+
+.mitra-panel h2::after {
+  display: none !important;
+}
+
+.mitra-panel-desktop {
+  bottom: calc(154px + env(safe-area-inset-bottom, 0px));
+  right: 16px;
+}
+
+@media (max-width: 639px) {
+  .mitra-panel-mobile-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* 250ms calm fade & slide up */
+@keyframes mitraPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mitra-panel-open {
+  animation: mitraPanelEnter 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+}
+
+.mitra-panel-closing {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+}
+
+/* Calm 3-dot fade for 600ms typing indicator (NO bouncing) */
+@keyframes mitraDotFade {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mitra-typing-dot {
+  animation: mitraDotFade 900ms ease-in-out infinite;
+}
+
+.mitra-typing-dot:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.mitra-typing-dot:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mitra-panel-open,
+  .mitra-panel-closing {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .mitra-typing-dot {
+    animation: none !important;
+    opacity: 0.75;
+  }
+}
+
+/* High-Contrast Mode support inside Mitra */
+html.high-contrast .mitra-panel,
+html.high-contrast .mitra-panel > div {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+html.high-contrast .mitra-panel header {
+  background-color: #000000 !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html.high-contrast .mitra-panel input {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+  border-color: #ffe600 !important;
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Seniors Single",
+  "description": "Care, welfare, empowerment, and entertainment for single senior citizens in India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
